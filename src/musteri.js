@@ -1,4 +1,5 @@
-﻿import { urunleriGetir } from "./api.js";
+import { sepeteEkle, sepetGoster } from "./sepet.js";
+import { urunleriGetir } from "./api.js";
 
 export async function menuGoster(app) {
     app.innerHTML = `
@@ -24,7 +25,7 @@ export async function menuGoster(app) {
             <label><input id="stokta" type="checkbox"> Stokta olanlar</label>
         </section>
         <p id="sonuc"></p>
-        <section id="urunler"></section>
+        <section id="urunler"></section><section id="sepet"></section>
     `;
 
     const liste = app.querySelector("#urunler");
@@ -67,6 +68,14 @@ export async function menuGoster(app) {
                 stok.textContent = urun.stokta ? "Stokta var" : "Tükendi";
 
                 kart.append(baslik, aciklama, fiyat, stok);
+                const ekle = document.createElement("button");
+                ekle.textContent = "Sepete ekle";
+                ekle.disabled = !urun.stokta;
+                ekle.onclick = () => {
+                    sepeteEkle(urun);
+                    sepetGoster(app.querySelector("#sepet"));
+                };
+                kart.append(ekle);
                 liste.appendChild(kart);
             }
         } catch (hata) {
@@ -76,5 +85,6 @@ export async function menuGoster(app) {
     }
 
     app.querySelector("#filtreler").addEventListener("input", yukle);
+    sepetGoster(app.querySelector("#sepet"));
     await yukle();
 }
