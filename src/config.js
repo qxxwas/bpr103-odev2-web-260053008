@@ -1,1 +1,1 @@
-﻿export const API_ADRESI = "http://localhost:3000";
+export const API_ADRESI = "https://lunara-cafe-api.onrender.com";
