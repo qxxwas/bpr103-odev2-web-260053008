@@ -1,3 +1,4 @@
+import { kurlariGetir, fiyatYaz } from "./doviz.js";
 import { siparisPaneli } from "./siparis.js";
 import { sepeteEkle, sepetGoster } from "./sepet.js";
 import { urunleriGetir } from "./api.js";
@@ -5,6 +6,14 @@ import { urunleriGetir } from "./api.js";
 export async function menuGoster(app) {
     app.innerHTML = `
         <h2>Menümüz</h2>
+        <label>Para birimi:
+            <select id="paraBirimi">
+                <option value="TRY">TL</option>
+                <option value="EUR">EUR</option>
+                <option value="USD">USD</option>
+            </select>
+        </label>
+        <p id="kurBilgi"></p>
         <section id="filtreler">
             <input id="ara" placeholder="Ürün ara...">
             <select id="kategori">
@@ -51,6 +60,21 @@ export async function menuGoster(app) {
 
         try {
             const urunler = await urunleriGetir(filtreler);
+            let para = app.querySelector("#paraBirimi")?.value || "TRY";
+            let kur = {};
+            const kurBilgi = app.querySelector("#kurBilgi");
+
+            if (para !== "TRY") {
+                try {
+                    kur = await kurlariGetir();
+                    if (kurBilgi) kurBilgi.textContent = "Güncel döviz kuru kullanılıyor.";
+                } catch {
+                    para = "TRY";
+                    if (kurBilgi) kurBilgi.textContent = "Kur alınamadı. TL gösteriliyor.";
+                }
+            } else if (kurBilgi) {
+                kurBilgi.textContent = "";
+            }
             if (no !== istekNo) return;
 
             liste.replaceChildren();
@@ -65,7 +89,7 @@ export async function menuGoster(app) {
 
                 baslik.textContent = urun.ad;
                 aciklama.textContent = urun.aciklama;
-                fiyat.textContent = urun.fiyat.toFixed(2) + " TL";
+                fiyat.textContent = fiyatYaz(urun.fiyat, para, kur);
                 stok.textContent = urun.stokta ? "Stokta var" : "Tükendi";
 
                 kart.append(baslik, aciklama, fiyat, stok);
@@ -88,5 +112,6 @@ export async function menuGoster(app) {
     app.querySelector("#filtreler").addEventListener("input", yukle);
     sepetGoster(app.querySelector("#sepet"));
     siparisPaneli(app.querySelector("#siparis"), app.querySelector("#sepet"));
+    app.querySelector("#paraBirimi").onchange = yukle;
     await yukle();
 }
