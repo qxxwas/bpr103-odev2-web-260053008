@@ -1,3 +1,4 @@
+import { siparisPaneli } from "./siparis.js";
 import { sepeteEkle, sepetGoster } from "./sepet.js";
 import { urunleriGetir } from "./api.js";
 
@@ -25,7 +26,7 @@ export async function menuGoster(app) {
             <label><input id="stokta" type="checkbox"> Stokta olanlar</label>
         </section>
         <p id="sonuc"></p>
-        <section id="urunler"></section><section id="sepet"></section>
+        <section id="urunler"></section><section id="sepet"></section><section id="siparis"></section>
     `;
 
     const liste = app.querySelector("#urunler");
@@ -86,5 +87,6 @@ export async function menuGoster(app) {
 
     app.querySelector("#filtreler").addEventListener("input", yukle);
     sepetGoster(app.querySelector("#sepet"));
+    siparisPaneli(app.querySelector("#siparis"), app.querySelector("#sepet"));
     await yukle();
 }

@@ -21,3 +21,15 @@ export function urunleriGetir(parametreler = {}) {
     const sorgu = new URLSearchParams(parametreler).toString();
     return istekGonder("/api/urunler" + (sorgu ? "?" + sorgu : ""));
 }
+
+export function siparisOlustur(veri) {
+    return istekGonder("/api/siparisler", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(veri)
+    });
+}
+
+export function siparisGetir(id) {
+    return istekGonder("/api/siparisler/" + id);
+}
