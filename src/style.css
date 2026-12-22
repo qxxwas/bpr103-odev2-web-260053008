@@ -1,32 +1,143 @@
-﻿body {
+* {
+    box-sizing: border-box;
+}
+
+body {
     margin: 0;
     font-family: Arial, sans-serif;
     background: #f5f1e8;
-    color: #333;
+    color: #243332;
 }
 
 header {
-    background: #174c50;
+    background: linear-gradient(135deg, #123b3e, #287477);
     color: white;
     text-align: center;
-    padding: 25px;
+    padding: 45px 20px;
+}
+
+header h1 {
+    letter-spacing: 3px;
+    margin: 0;
+}
+
+header p {
+    color: #d7e8e6;
 }
 
 button {
-    padding: 10px 20px;
+    background: #174c50;
+    color: white;
+    border: 0;
+    border-radius: 8px;
+    padding: 11px 17px;
     margin: 5px;
     cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+button:hover {
+    background: #287477;
+    transform: translateY(-1px);
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 main {
-    max-width: 1000px;
-    margin: 25px auto;
-    padding: 15px;
+    max-width: 1150px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+input, select, textarea {
+    padding: 11px;
+    border: 1px solid #ccd5d2;
+    border-radius: 7px;
+    margin: 5px;
+    font: inherit;
+    max-width: 100%;
+}
+
+input[type="checkbox"] {
+    accent-color: #174c50;
+}
+
+#filtreler, form, #sepet, #siparis {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+#urunler {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px;
 }
 
 article {
     background: white;
-    padding: 15px;
+    padding: 20px;
     margin-bottom: 10px;
-    border-radius: 6px;
+    border-radius: 12px;
+    border: 1px solid #e5e4df;
+    box-shadow: 0 3px 12px #00000008;
+}
+
+article h3 {
+    color: #174c50;
+    margin-top: 0;
+}
+
+article strong {
+    color: #174c50;
+    font-size: 20px;
+}
+
+article p {
+    line-height: 1.5;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+form h3 {
+    width: 100%;
+}
+
+footer {
+    background: #123b3e;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 12px;
+    }
+
+    #filtreler input:not([type="checkbox"]),
+    #filtreler select,
+    form input:not([type="checkbox"]),
+    form textarea,
+    form select {
+        width: 100%;
+        margin: 5px 0;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    #urunler {
+        grid-template-columns: 1fr;
+    }
 }
