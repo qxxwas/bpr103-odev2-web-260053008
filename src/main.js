@@ -1,12 +1,12 @@
-﻿import "./style.css";
+import "./style.css";
 import { menuGoster } from "./musteri.js";
+import { yonetimGoster } from "./yonetim.js";
 
 const app = document.querySelector("#app");
 
 document.querySelector("#musteri").onclick = () => menuGoster(app);
+document.querySelector("#yonetim").onclick = () => yonetimGoster(app);
 
-document.querySelector("#yonetim").onclick = () => {
-    app.innerHTML = "<h2>Yönetim Paneli</h2>";
-};
+console.log("Sirac Kara - 260053008 - BPR 103");
 
 menuGoster(app);
