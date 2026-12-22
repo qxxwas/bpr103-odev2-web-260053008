@@ -12,7 +12,7 @@
 - GitHub Kullanıcı Adı: qxxwas
 - GitHub Repo Linki: https://github.com/qxxwas/bpr103-odev2-api-260053008, https://github.com/qxxwas/bpr103-odev2-web-260053008
 - Yayın Adresi (Ön Yüz): https://qxxwas.github.io/bpr103-odev2-web-260053008/
-- API Adresi: Henüz yayınlanmadı
+- API Adresi: https://lunara-cafe-api.onrender.com
 
 ## LUNARA Beach Cafe
 
@@ -62,3 +62,6 @@ Render ücretsiz planında sunucu kullanılmadığında uykuya geçebilir.
 İlk isteğin cevaplanması bu nedenle gecikebilir.
 Kalıcı disk kullanılmadığında JSON dosyalarındaki değişiklikler
 yeniden dağıtım veya sunucu yeniden başlatma sırasında kaybolabilir.
+## Canli Yayin Adresleri
+- API: https://lunara-cafe-api.onrender.com
+- WEB: https://qxxwas.github.io/bpr103-odev2-web-260053008/
